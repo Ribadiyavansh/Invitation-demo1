@@ -103,49 +103,85 @@ a{color:inherit}
 .band .bg.loaded + .fallback,.band .bg.loaded .fallback{display:none}
 
 /* paper card for text over paintings */
-.paper{background:var(--paper);-webkit-backdrop-filter:blur(6px) saturate(1.05);backdrop-filter:blur(6px) saturate(1.05);
-  border-radius:22px;padding:34px 22px;box-shadow:0 10px 40px rgba(107,30,42,.12),inset 0 0 0 1px rgba(176,132,51,.28);position:relative}
-.paper::before{content:"";position:absolute;inset:8px;border-radius:16px;border:1px solid rgba(176,132,51,.35);pointer-events:none}
+.paper{background:radial-gradient(120% 70% at 50% 0%,rgba(255,251,244,.96),rgba(253,240,222,.94));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border-radius:6px;padding:48px 26px 44px;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 24px 50px -18px rgba(80,20,28,.28),0 4px 14px rgba(80,20,28,.08),inset 0 0 0 1px rgba(176,132,51,.6)}
+.paper::before{content:"";position:absolute;inset:12px;border:1px solid rgba(176,132,51,.4);pointer-events:none}
+/* corner flourishes injected by JS into every .paper */
+.cn{position:absolute;width:54px;height:54px;color:var(--gold);pointer-events:none}
+.cn.tl{top:5px;left:5px}.cn.tr{top:5px;right:5px;transform:scaleX(-1)}
+.cn.bl{bottom:5px;left:5px;transform:scaleY(-1)}.cn.br{bottom:5px;right:5px;transform:scale(-1)}
+/* slow mandala watermark */
+.mandala{position:absolute;z-index:-1;left:50%;top:50%;width:150%;max-width:640px;aspect-ratio:1;transform:translate(-50%,-50%);color:var(--gold);opacity:.11;pointer-events:none}
+.mandala svg{width:100%;height:100%;animation:rot 160s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
 
 /* ---------- opener ---------- */
 .opener{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:calc(24px + var(--sa-t)) 20px calc(24px + var(--sa-b));
   transition:opacity .8s ease,visibility .8s;overflow:hidden}
 .opener .bg{inset:0}
 .opener.gone{opacity:0;visibility:hidden}
-.op-inner{display:grid;justify-items:center;gap:26px;width:100%;max-width:420px}
-.op-kicker{font:500 12px/1.6 var(--f-label);letter-spacing:.34em;color:var(--maroon-2);text-transform:uppercase;text-align:center}
-:lang(gu) .op-kicker{font-family:var(--f-gu-body);letter-spacing:.06em;font-size:16px;text-transform:none}
-.envelope{position:relative;width:min(84vw,340px);aspect-ratio:1.42;perspective:1400px;cursor:pointer;border:0;padding:0;background:none;
+.opener::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 42% at 50% 52%,rgba(255,236,200,.55),transparent 70%),radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(90,30,20,.22))}
+.op-inner{display:grid;justify-items:center;gap:22px;width:100%;max-width:420px}
+.op-shloka{margin:0;font:600 15px/1.6 var(--f-gu-head);color:var(--sindoor);letter-spacing:.04em}
+.op-kicker{display:flex;align-items:center;gap:12px;margin:0;font:italic 600 26px/1.3 var(--f-name);color:var(--maroon);text-align:center}
+.op-kicker::before,.op-kicker::after{content:"";width:58px;height:12px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12'%3E%3Cpath d='M0 6h42' stroke='%23B08433' stroke-width='1'/%3E%3Cpath d='M43 6l5-4.5 5 4.5-5 4.5z' fill='%23B08433'/%3E%3Ccircle cx='57.5' cy='6' r='1.8' fill='%23B08433'/%3E%3C/svg%3E") center/contain no-repeat}
+.op-kicker::after{transform:scaleX(-1)}
+:lang(gu) .op-kicker{font-family:var(--f-gu-head);font-style:normal;font-size:22px;line-height:1.6}
+.envelope{position:relative;width:min(86vw,360px);aspect-ratio:1.45;perspective:1400px;cursor:pointer;border:0;padding:0;background:none;
   -webkit-tap-highlight-color:transparent;animation:nudge 5s 3s ease-in-out infinite}
+.envelope::after{content:"";position:absolute;left:4%;right:4%;bottom:-22px;height:34px;border-radius:50%;z-index:-1;
+  background:radial-gradient(closest-side,rgba(70,15,20,.38),transparent)}
 .envelope:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:12px}
 .env-back,.env-front,.flap,.env-card{position:absolute;left:0;right:0}
-.env-back{inset:0;border-radius:10px;background:linear-gradient(160deg,#E9A98E,#D98C73);box-shadow:0 22px 40px rgba(107,30,42,.22),0 4px 10px rgba(107,30,42,.12)}
-.env-card{left:7%;right:7%;top:7%;height:86%;border-radius:8px;z-index:2;
-  background:linear-gradient(180deg,#FFF6EA,#FBE3C6);box-shadow:inset 0 0 0 1px rgba(176,132,51,.45);
+/* deep maroon silk with gold butti, like a paithani */
+.env-back{inset:0;border-radius:8px;
+  background:radial-gradient(circle,rgba(232,196,120,.45) 1.1px,transparent 1.7px) 0 0/16px 16px,linear-gradient(160deg,#5E1420,#3F0E18);
+  box-shadow:0 28px 50px rgba(70,15,20,.38),0 6px 14px rgba(70,15,20,.22),inset 0 0 0 1px rgba(212,173,104,.7)}
+.env-card{left:6%;right:6%;top:6%;height:88%;border-radius:6px;z-index:2;
+  background:radial-gradient(90% 70% at 50% 40%,#FFFBF3,#FBE8CC);
+  box-shadow:inset 0 0 0 1px #C9A055,inset 0 0 0 5px #FFF8EC,inset 0 0 0 6px rgba(176,132,51,.55),0 2px 6px rgba(70,15,20,.2);
   display:grid;place-content:center;text-align:center;gap:2px;padding:10px;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.env-card .mono{font:italic 600 34px/1.2 var(--f-name);color:var(--maroon)}
+.env-card .mono{font:italic 600 36px/1.2 var(--f-name)}
 .env-card .tiny{font:500 10px/1.6 var(--f-label);letter-spacing:.3em;color:var(--gold)}
-:lang(gu) .env-card .mono{font-family:var(--f-gu-head);font-style:normal;font-size:28px;line-height:1.5}
-:lang(gu) .env-card .tiny{font-family:var(--f-gu-body);letter-spacing:.04em;font-size:13px}
-.env-front{inset:0;z-index:3;border-radius:10px;
-  background:linear-gradient(180deg,#F6C4A6,#EFB094);
-  clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+:lang(gu) .env-card .mono{font-family:var(--f-gu-head);font-style:normal;font-weight:700;font-size:30px;line-height:1.5}
+:lang(gu) .env-card .tiny{font-family:var(--f-gu-body);letter-spacing:.04em;font-size:13px;font-weight:600}
+.env-front{inset:0;z-index:3;border-radius:8px;
+  background:
+    linear-gradient(112deg,transparent 30%,rgba(255,215,190,.14) 44%,transparent 58%),
+    radial-gradient(circle,rgba(236,202,130,.55) 1.1px,transparent 1.7px) 0 0/18px 18px,
+    linear-gradient(180deg,#8C2332,#6A1724);
+  box-shadow:inset 0 0 0 1.5px #D9B66E,inset 0 0 0 6px #741A28,inset 0 0 0 7px rgba(217,182,110,.55);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+/* zari temple border along the bottom */
+.env-front::before{content:"";position:absolute;left:7px;right:7px;bottom:12px;height:18px;
+  border-block:2px solid #D9B66E;
+  background:linear-gradient(135deg,#E9CB86 25%,transparent 25%) -9px 0/18px 18px,linear-gradient(225deg,#E9CB86 25%,transparent 25%) -9px 0/18px 18px,#7A1C2A}
 .env-front::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(to top right,transparent 49.6%,rgba(176,132,51,.35) 50%,transparent 50.4%) left bottom/50% 46% no-repeat,
-  linear-gradient(to top left,transparent 49.6%,rgba(176,132,51,.35) 50%,transparent 50.4%) right bottom/50% 46% no-repeat}
-.flap{top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;
-  background:linear-gradient(180deg,#F3B89B,#E59E82);clip-path:polygon(0 0,100% 0,50% 100%);
+  linear-gradient(to top right,transparent 49.4%,rgba(226,192,120,.75) 50%,transparent 50.6%) left bottom/50% 44% no-repeat,
+  linear-gradient(to top left,transparent 49.4%,rgba(226,192,120,.75) 50%,transparent 50.6%) right bottom/50% 44% no-repeat}
+.flap{top:0;height:58%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;
+  background:linear-gradient(180deg,#F2D79A,#B08433);clip-path:polygon(0 0,100% 0,50% 100%);
   transition:transform 1.2s cubic-bezier(.4,.1,.2,1)}
+.flap::before{content:"";position:absolute;inset:0;clip-path:polygon(3% 0,97% 0,50% 94%);
+  background:radial-gradient(circle,rgba(236,202,130,.5) 1.1px,transparent 1.7px) 9px 0/18px 18px,linear-gradient(180deg,#741A28,#982A39 75%,#8A2232)}
+.flap::after{content:"";position:absolute;inset:0;clip-path:polygon(9% 0,91% 0,50% 82%,50% 79%,88% 2%,12% 2%,50% 79%,50% 82%);background:rgba(226,192,120,.6)}
 /* wax seal: one solid disc until tapped; two halves only appear when it cracks */
-.seal{position:absolute;left:50%;top:60%;width:74px;height:74px;margin:-37px 0 0 -37px;z-index:5}
-.seal .whole,.seal .l,.seal .r{position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#C24A4A,#8E1F27 60%,#6A121A)}
-.seal .whole{box-shadow:0 5px 12px rgba(80,10,20,.35),inset 0 0 0 4px rgba(255,255,255,.08),inset 0 0 0 10px rgba(0,0,0,.08);animation:pulse 2.2s ease-in-out infinite}
+.seal{position:absolute;left:50%;top:56%;width:84px;height:84px;margin:-42px 0 0 -42px;z-index:5}
+.seal .whole,.seal .l,.seal .r{position:absolute;inset:0;border-radius:47% 53% 50% 50%/52% 47% 53% 48%;
+  background:radial-gradient(circle,transparent 55%,rgba(40,0,8,.28) 57%,rgba(255,170,150,.18) 60%,transparent 62%),
+    radial-gradient(circle at 34% 28%,#DA6A5E 0,#AC2C33 26%,#7E1620 60%,#560B14 100%)}
+.seal .whole{box-shadow:0 7px 16px rgba(50,5,12,.5),0 2px 3px rgba(50,5,12,.4),inset 0 2px 3px rgba(255,200,180,.35),inset 0 -5px 9px rgba(40,0,6,.5);animation:pulse 2.2s ease-in-out infinite}
+.seal .whole::after{content:"";position:absolute;inset:15px;border-radius:50%;border:1px dashed rgba(240,208,140,.55)}
 .seal .l,.seal .r{opacity:0}
 .seal .l{clip-path:polygon(0 0,52% 0,44% 30%,56% 52%,42% 74%,50% 100%,0 100%)}
 .seal .r{clip-path:polygon(52% 0,100% 0,100% 100%,50% 100%,42% 74%,56% 52%,44% 30%)}
-.seal b{position:absolute;inset:0;display:grid;place-items:center;font:italic 600 22px/1 var(--f-name);color:#F6D6A0;z-index:1;transition:opacity .3s;text-shadow:0 1px 0 rgba(0,0,0,.3);pointer-events:none}
-:lang(gu) .seal b{font-family:var(--f-gu-head);font-style:normal;font-size:17px}
+.seal b{position:absolute;inset:0;display:grid;place-items:center;font:italic 600 24px/1 var(--f-name);z-index:1;transition:opacity .3s;pointer-events:none;
+  background:linear-gradient(160deg,#FFF0C4,#E6C27A 45%,#B5862E 70%,#F4DDA0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(40,0,6,.6))}
+:lang(gu) .seal b{font-family:var(--f-gu-head);font-style:normal;font-weight:700;font-size:18px}
 /* tap cue: gold ripples radiating from the seal */
 .seal::before,.seal::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(212,173,104,.9);
   animation:ripple 2.2s ease-out infinite;pointer-events:none}
@@ -179,12 +215,33 @@ a{color:inherit}
 /* show the whole painting at full width (no side-cropping of the couple); its blank lower paper melts into the scrim */
 .hero .bg.loaded{background-size:100% auto;background-repeat:no-repeat;background-color:var(--cream)}
 .hero-scrim{position:absolute;inset:auto 0 0 0;height:62%;z-index:-1;background:linear-gradient(180deg,transparent,rgba(252,228,196,.78) 40%,var(--cream) 92%)}
-.hero .kicker{font:italic 600 clamp(52px,16vw,72px)/1 var(--f-name);color:var(--maroon);margin:0 0 6px}
-:lang(gu) .hero .kicker{font-family:var(--f-gu-head);font-style:normal;font-size:clamp(40px,12vw,54px);line-height:1.5}
-.names{font:italic 500 26px/1.3 var(--f-name);margin:0 0 12px}
-:lang(gu) .names{font-family:var(--f-gu-head);font-style:normal;font-size:22px;line-height:1.7}
-.hero .date{font:600 15px/1.6 var(--f-label);letter-spacing:.18em;margin:0}
-:lang(gu) .hero .date{font-family:var(--f-gu-body);letter-spacing:.02em;font-size:18px}
+/* arched jharokha plaque holding the names */
+.plaque{position:relative;margin:0 auto;width:100%;max-width:360px;padding:30px 22px 26px;
+  border-radius:180px 180px 16px 16px/120px 120px 16px 16px;
+  background:linear-gradient(180deg,rgba(255,250,242,.9),rgba(255,246,232,.96));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 18px 44px rgba(80,20,28,.16),inset 0 0 0 1px rgba(176,132,51,.55)}
+.plaque::before{content:"";position:absolute;inset:7px;border-radius:inherit;border:1px solid rgba(176,132,51,.35);pointer-events:none}
+.crest{display:block;width:46px;height:30px;margin:0 auto 4px;color:var(--gold)}
+.hero .kicker{font:italic 600 28px/1.2 var(--f-name);margin:0}
+:lang(gu) .hero .kicker{font-family:var(--f-gu-head);font-style:normal;font-size:20px;line-height:1.7;font-weight:600}
+.names{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:.32em;
+  font:italic 600 clamp(40px,12vw,50px)/1.2 var(--f-name);color:var(--maroon);margin:4px 0 0;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.names em{font:italic 500 .5em/1 var(--f-name);color:var(--gold)}
+:lang(gu) .names{font-family:var(--f-gu-head);font-style:normal;font-weight:700;font-size:clamp(34px,10.5vw,44px);line-height:1.55}
+:lang(gu) .names em{font-family:var(--f-gu-head);font-style:normal;font-weight:500;font-size:max(15px,.45em)}
+.rule{display:flex;align-items:center;gap:10px;width:64%;margin:8px auto 12px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.rule::after{background:linear-gradient(90deg,currentColor,transparent)}
+.rule i{width:7px;height:7px;transform:rotate(45deg);background:currentColor;flex:none}
+.hero .date{font:600 14px/1.6 var(--f-label);letter-spacing:.2em;margin:0;color:var(--maroon)}
+:lang(gu) .hero .date{font-family:var(--f-gu-body);letter-spacing:.03em;font-size:18px}
+.city{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;font-size:15px;color:var(--maroon-soft)}
+.city svg{width:15px;height:15px;color:var(--gold)}
+/* dark-gold foil text (stays readable on cream) */
+.foil{background:linear-gradient(100deg,#6E4512 0%,#946A22 25%,#B88A38 40%,#D2A85A 48%,#946A22 60%,#6E4512 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 7s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .scroll-cue{margin:22px auto 0;width:22px;height:34px;border:1.5px solid var(--gold);border-radius:12px;position:relative}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:cue 1.8s infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
@@ -196,20 +253,33 @@ a{color:inherit}
 .lang-btn:focus-visible,.btn:focus-visible,.music:focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
 
 /* ---------- blessings ---------- */
-.shloka{font:500 18px/1.8 "Tiro Devanagari Marathi",serif;color:var(--sindoor);margin:0 0 6px}
-.family{font:italic 600 24px/1.35 var(--f-name);margin:.2em 0}
-:lang(gu) .family{font-family:var(--f-gu-head);font-style:normal;font-size:21px;line-height:1.7}
-.person{margin:14px 0}
-.parents{font-size:16px;color:var(--maroon-soft);margin:0}
-.amp{font:italic 500 26px/1 var(--f-name);color:var(--gold);margin:12px 0}
-:lang(gu) .amp{font-family:var(--f-gu-head);font-style:normal;font-size:20px;line-height:1.6}
+.shloka{font:500 16px/1.8 "Tiro Devanagari Marathi",serif;color:var(--sindoor);margin:0;letter-spacing:.04em}
+.family{font:italic 600 24px/1.35 var(--f-name);margin:.2em 0;color:var(--maroon)}
+:lang(gu) .family{font-family:var(--f-gu-head);font-style:normal;font-size:20px;line-height:1.7}
+#blessings .lead{font-size:15.5px;max-width:28ch;margin:.3em auto 0}
+.person{margin:18px 0}
+#blessings .name{font-size:clamp(44px,13vw,56px);text-shadow:0 1px 0 rgba(255,255,255,.8);margin:0}
+:lang(gu) #blessings .name{font-size:clamp(38px,11.5vw,48px);font-weight:700;line-height:1.45}
+.parents{font-size:15px;color:var(--maroon-soft);margin:2px 0 0}
+.parents span:first-child{color:var(--gold);font-weight:600}
+.amp{display:flex;align-items:center;justify-content:center;gap:14px;font:italic 500 24px/1 var(--f-name);margin:6px 0}
+.amp::before,.amp::after{content:"";width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.amp::after{background:linear-gradient(90deg,var(--gold),transparent)}
+:lang(gu) .amp{font-family:var(--f-gu-head);font-style:normal;font-size:18px;line-height:1.6;font-weight:600}
 
 /* ---------- wedding details ---------- */
-.facts{display:grid;gap:14px;margin:22px 0 8px}
-.fact{display:grid;gap:2px}
-.fact .v{font:italic 600 24px/1.35 var(--f-name)}
-:lang(gu) .fact .v{font-family:var(--f-gu-head);font-style:normal;font-size:20px;line-height:1.7}
-.quote{font:italic 500 20px/1.55 var(--f-name);color:var(--maroon-2);margin:20px auto 0;max-width:30ch}
+#wedding{background:radial-gradient(90% 55% at 50% 45%,#FFF6E8,var(--cream) 75%)}
+.facts.paper{display:grid;gap:0;margin:18px 0 8px;padding:40px 24px 36px}
+.fact{display:grid;justify-items:center;gap:0;padding:18px 0;overflow-wrap:anywhere}
+.fact+.fact{background:linear-gradient(90deg,transparent 15%,rgba(176,132,51,.5),transparent 85%) top/100% 1px no-repeat}
+.fact .label{margin:6px 0 0}
+.medal{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--gold);
+  background:radial-gradient(circle,#FFFBF2,#FBEBD2);box-shadow:inset 0 0 0 1px rgba(176,132,51,.6),inset 0 0 0 4px #FFF8EC,inset 0 0 0 5px rgba(176,132,51,.3)}
+.medal svg{width:22px;height:22px}
+.fact .v{font:italic 600 24px/1.35 var(--f-name);color:var(--maroon)}
+:lang(gu) .fact .v{font-family:var(--f-gu-head);font-style:normal;font-size:19px;line-height:1.7}
+.quote{position:relative;font:italic 500 20px/1.55 var(--f-name);color:var(--maroon-2);margin:26px auto 0;max-width:28ch;padding-top:26px}
+.quote::before{content:"❝";position:absolute;left:50%;top:0;transform:translateX(-50%);font:28px/1 var(--f-name);color:var(--gold);opacity:.7}
 :lang(gu) .quote{font-family:var(--f-gu-body);font-style:normal;font-size:17px;line-height:1.9}
 
 /* ---------- events ---------- */
@@ -232,12 +302,17 @@ a{color:inherit}
 .venue .paper{margin-top:-40px}
 
 /* ---------- closing ---------- */
-.closing{padding-bottom:40px;background:linear-gradient(180deg,var(--cream),#F9D7BB)}
-.ring{width:190px;height:190px;margin:0 auto 18px;position:relative;display:grid;place-items:center}
+.closing{padding-bottom:56px;background:radial-gradient(90% 50% at 50% 30%,#FFF6E8,var(--cream) 70%,#F8DEC2)}
+.ring{width:200px;height:200px;margin:0 auto 22px;position:relative;display:grid;place-items:center;
+  border-radius:50%;background:radial-gradient(circle,#FFFBF3 0,#FCEBD3 62%,transparent 63%);filter:drop-shadow(0 12px 22px rgba(80,20,28,.12))}
 .ring svg.r{position:absolute;inset:0;width:100%;height:100%}
-.ring .mono{font:italic 600 44px/1.2 var(--f-name);color:var(--maroon);position:relative}
-:lang(gu) .ring .mono{font-family:var(--f-gu-head);font-style:normal;font-size:34px;line-height:1.6}
-footer{padding:22px 20px calc(28px + var(--sa-b));text-align:center;font-size:13px;color:var(--maroon-soft);background:#F9D7BB}
+.ring .mono{font:italic 600 46px/1.2 var(--f-name);position:relative}
+:lang(gu) .ring .mono{font-family:var(--f-gu-head);font-style:normal;font-weight:700;font-size:34px;line-height:1.6}
+.closing .names{font-size:clamp(28px,8vw,34px)}
+:lang(gu) .closing .names{font-size:clamp(24px,7vw,30px)}
+footer{padding:22px 20px calc(30px + var(--sa-b));text-align:center;font:500 12px/1.6 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--maroon-soft);
+  background:#F8DEC2;border-top:1px solid rgba(176,132,51,.3)}
+:lang(gu) footer{font-family:var(--f-gu-body);letter-spacing:.02em;text-transform:none;font-size:13px}
 footer a{color:var(--maroon-soft)}
 
 /* ---------- petals ---------- */
@@ -276,10 +351,11 @@ footer a{color:var(--maroon-soft)}
 <div class="opener" id="opener" role="dialog" aria-modal="true" aria-labelledby="op-hint">
   <div class="bg" data-img="images/01-envelope-scene"></div>
   <div class="op-inner">
+    <p class="op-shloka" data-k="shloka"></p>
     <p class="op-kicker" data-k="opKicker"></p>
     <button class="envelope" id="envelope" type="button" aria-describedby="op-hint">
       <span class="env-back"></span>
-      <span class="env-card"><span class="tiny" data-k="cardTiny"></span><span class="mono" data-k="monogram"></span><span class="tiny" data-k="mainDateShort"></span></span>
+      <span class="env-card"><span class="tiny" data-k="cardTiny"></span><span class="mono foil" data-k="monogram"></span><span class="tiny" data-k="mainDateShort"></span></span>
       <span class="env-front"></span>
       <span class="flap"></span>
       <span class="seal" aria-hidden="true"><i class="whole"></i><span class="l"></span><span class="r"></span><b data-k="sealText"></b></span>
@@ -297,10 +373,14 @@ footer a{color:var(--maroon-soft)}
   <section class="sec hero" id="hero" aria-labelledby="hero-title">
     <div class="bg parallax" data-img="images/02-hero-feet" role="img" data-alt="heroAlt"></div>
     <div class="hero-scrim"></div>
-    <h1 class="kicker reveal" id="hero-title" data-k="together"></h1>
-    <p class="names reveal"><span data-k="groom"></span> <span data-k="ampWord"></span> <span data-k="bride"></span></p>
-    <p class="date reveal" data-k="mainDate"></p>
-    <p class="small reveal" data-k="venueCity"></p>
+    <div class="plaque reveal">
+      <svg class="crest" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M32 4c5 6 5 14 0 22-5-8-5-16 0-22Z"/><path d="M32 26c-3-8-10-13-18-12 1 8 8 13 18 12Zm0 0c3-8 10-13 18-12-1 8-8 13-18 12Z"/><path d="M32 26c-8-3-17-1-24 4 8 3 17 2 24-4Zm0 0c8-3 17-1 24 4-8 3-17 2-24-4Z"/><path d="M12 36h40"/></svg>
+      <h1 class="kicker foil" id="hero-title" data-k="together"></h1>
+      <p class="names"><span data-k="groom"></span><em data-k="ampWord"></em><span data-k="bride"></span></p>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p class="date" data-k="mainDate"></p>
+      <p class="city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-k="venueCity"></span></p>
+    </div>
     <div class="scroll-cue reveal" aria-hidden="true"></div>
   </section>
 
@@ -316,7 +396,7 @@ footer a{color:var(--maroon-soft)}
         <p class="name" data-k="first"></p>
         <p class="parents"><span data-k="firstRel"></span> <span data-k="firstParents"></span></p>
       </div>
-      <p class="amp reveal" data-k="and"></p>
+      <p class="amp reveal"><span class="foil" data-k="and"></span></p>
       <div class="person reveal">
         <p class="name" data-k="second"></p>
         <p class="parents"><span data-k="secondRel"></span> <span data-k="secondParents"></span></p>
@@ -347,12 +427,17 @@ footer a{color:var(--maroon-soft)}
 
   <!-- ============ 4. WEDDING ============ -->
   <section class="sec" id="wedding" aria-labelledby="wd-title">
+    <div class="mandala" aria-hidden="true"></div>
     <p class="label reveal" data-k="weddingLabel"></p>
     <h2 class="title reveal" id="wd-title" data-k="weddingTitle"></h2>
-    <div class="facts">
-      <div class="fact reveal"><span class="label" data-k="lblDate"></span><span class="v" data-k="mainDate"></span></div>
-      <div class="fact reveal"><span class="label" data-k="lblTime"></span><span class="v" data-k="mainTime"></span></div>
-      <div class="fact reveal"><span class="label" data-k="lblVenue"></span><span class="v" data-k="venueName"></span><span class="small" data-k="venueCity"></span></div>
+    <div class="rule reveal" aria-hidden="true"><i></i></div>
+    <div class="paper facts reveal">
+      <div class="fact"><span class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 15.3l2-.3Z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="label" data-k="lblDate"></span><span class="v" data-k="mainDate"></span></div>
+      <div class="fact"><span class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span>
+        <span class="label" data-k="lblTime"></span><span class="v" data-k="mainTime"></span></div>
+      <div class="fact"><span class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.6 1.8 1.6 3.4 0 4.6-1.6-1.2-1.6-2.8 0-4.6Z"/><path d="M5 11c0-2.5 3-4 7-4s7 1.5 7 4Z"/><path d="M4 11h16M6 11v9M18 11v9M10 20v-5a2 2 0 0 1 4 0v5M3 20.5h18"/></svg></span>
+        <span class="label" data-k="lblVenue"></span><span class="v" data-k="venueName"></span><span class="small" data-k="venueCity"></span></div>
     </div>
     <p class="quote reveal" data-k="invitation"></p>
   </section>
@@ -408,23 +493,23 @@ footer a{color:var(--maroon-soft)}
 
   <!-- ============ 8. CLOSING ============ -->
   <section class="sec closing" id="closing" aria-labelledby="cl-title">
+    <div class="mandala" aria-hidden="true"></div>
     <div class="ring reveal" aria-hidden="true">
-      <svg class="r" viewBox="0 0 190 190" fill="none">
-        <circle cx="95" cy="95" r="82" stroke="#B08433" stroke-width="1.4"/>
-        <circle cx="95" cy="95" r="76" stroke="#D4AD68" stroke-width=".8" stroke-dasharray="1 5"/>
-        <!-- jasmine sprig -->
-        <path d="M44 150c14-6 26-16 34-30" stroke="#6F8A55" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M60 140c-6-2-10-6-10-12 6 0 10 4 10 12Zm10-12c-6-2-9-7-8-12 5 1 9 6 8 12Z" fill="#6F8A55"/>
-        <g fill="#FFF6EA" stroke="#D4AD68" stroke-width=".8">
-          <g transform="translate(46 150)"><circle r="3" cx="0" cy="-4"/><circle r="3" cx="4" cy="0"/><circle r="3" cx="0" cy="4"/><circle r="3" cx="-4" cy="0"/></g>
-          <g transform="translate(78 120)"><circle r="2.6" cx="0" cy="-3.5"/><circle r="2.6" cx="3.5" cy="0"/><circle r="2.6" cx="0" cy="3.5"/><circle r="2.6" cx="-3.5" cy="0"/></g>
+      <svg class="r" viewBox="0 0 190 190" fill="none" stroke="#B08433">
+        <circle cx="95" cy="95" r="88" stroke-width="1.3"/>
+        <circle cx="95" cy="95" r="83" stroke-width=".6"/>
+        <circle cx="95" cy="95" r="76" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 7.96" opacity=".7"/>
+        <circle cx="95" cy="95" r="68" stroke-width=".6"/>
+        <g fill="#FFF8EC" stroke-width="1.1" stroke-linejoin="round">
+          <path d="M95 1c4 5 4 10 0 14-4-4-4-9 0-14Z"/><path d="M95 15c-3-5-9-7-14-6 1 5 7 7 14 6Zm0 0c3-5 9-7 14-6-1 5-7 7-14 6Z"/>
+          <g transform="rotate(180 95 95)"><path d="M95 1c4 5 4 10 0 14-4-4-4-9 0-14Z"/><path d="M95 15c-3-5-9-7-14-6 1 5 7 7 14 6Zm0 0c3-5 9-7 14-6-1 5-7 7-14 6Z"/></g>
         </g>
-        <path d="M95 168c-3-3-7-5-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 4-4 6-7 9Z" fill="#B8392F"/>
+        <g fill="#B08433" stroke="none"><rect x="3" y="91" width="8" height="8" transform="rotate(45 7 95)"/><rect x="179" y="91" width="8" height="8" transform="rotate(45 183 95)"/></g>
       </svg>
-      <span class="mono" data-k="monogram"></span>
+      <span class="mono foil" data-k="monogram"></span>
     </div>
     <h2 class="title reveal" id="cl-title" data-k="awaitYou"></h2>
-    <p class="names reveal"><span data-k="groom"></span> <span data-k="ampWord"></span> <span data-k="bride"></span></p>
+    <p class="names reveal"><span data-k="groom"></span><em data-k="ampWord"></em><span data-k="bride"></span></p>
     <p class="quote reveal" data-k="closingLine"></p>
   </section>
 
@@ -657,14 +742,14 @@ const CONFIG = {
   /* ---------- petals ---------- */
   function initPetals() {
     if (reduce) return;
-    const box = $("#petals"), colors = ["#B8392F", "#C94A3A", "#E99A2C", "#F0B04A", "#D9682E"];
-    const n = 16;
+    const box = $("#petals"), colors = ["#C98576", "#D8AE74", "#B9666A", "#E2C08C"];
+    const n = 9;
     for (let i = 0; i < n; i++) {
       const p = document.createElement("span"), inner = document.createElement("i");
       p.className = "petal";
       const size = 9 + Math.random() * 9;
       p.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size * .7}px;--pc:${colors[i % colors.length]};` +
-        `animation-duration:${11 + Math.random() * 9}s;animation-delay:${-Math.random() * 18}s;opacity:${.55 + Math.random() * .35}`;
+        `animation-duration:${11 + Math.random() * 9}s;animation-delay:${-Math.random() * 18}s;opacity:${.35 + Math.random() * .3}`;
       inner.style.animationDuration = (2.6 + Math.random() * 2.4) + "s";
       p.appendChild(inner); box.appendChild(p);
     }
@@ -833,6 +918,23 @@ const CONFIG = {
     env.addEventListener("click", open);
     $("#op-hint").addEventListener("click", open);
   }
+
+  /* ---------- ornaments: card corners + mandala watermark ---------- */
+  const CORNER = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M3 61V18C3 9 9 3 18 3h43" stroke-width="1.3"/><path d="M14 61V24c0-6 4-10 10-10h37" stroke-width=".6"/><circle cx="8.5" cy="8.5" r="2.6" fill="currentColor" stroke="none"/><path d="M17 17c7-1.5 12 2 12 9-7 1.5-12-2-12-9Z" fill="currentColor" fill-opacity=".16" stroke-width=".9"/><path d="M29 26c5 .5 8 4 8.5 9M26 29c.5 5 4 8 9 8.5" stroke-width=".7"/><circle cx="40" cy="40" r="1.5" fill="currentColor" stroke="none"/></svg>';
+  $$(".paper").forEach(p => ["tl", "tr", "bl", "br"].forEach(c => p.insertAdjacentHTML("afterbegin", CORNER.replace("<svg ", `<svg class="cn ${c}" `))));
+  function mandala() {
+    let s = '<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor">';
+    const ring = (n, r, d, w) => { for (let i = 0; i < n; i++) s += `<path d="${d}" stroke-width="${w}" transform="rotate(${(i * 360 / n).toFixed(2)}) translate(0 ${-r})"/>`; };
+    s += '<circle r="97" stroke-width=".6"/><circle r="92" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 4.8"/>';
+    ring(32, 76, "M0 0c3.5-4 3.5-9 0-12-3.5 3-3.5 8 0 12Z", .7);
+    s += '<circle r="74" stroke-width=".5"/>';
+    ring(16, 52, "M0 0c8-8 8-17 0-22-8 5-8 14 0 22Z", .8);
+    s += '<circle r="50" stroke-width=".5"/><circle r="44" stroke-width=".5" stroke-dasharray="1 3"/>';
+    ring(12, 20, "M0 0c6-6 6-14 0-20-6 6-6 14 0 20Z", .8);
+    s += '<circle r="18" stroke-width=".6"/><circle r="5" stroke-width=".8"/>';
+    return s + "</svg>";
+  }
+  $$(".mandala").forEach(m => (m.innerHTML = mandala()));
 
   render();
   initOpener();
