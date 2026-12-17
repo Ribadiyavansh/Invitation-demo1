@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FCE4C4">
-<title>Amit &amp; Ami · Wedding Invitation</title>
-<meta name="description" content="With joy, the Shah and Patel families invite you to the wedding of Ami and Amit · Saturday, 13 February 2027 · Rajkot, Gujarat.">
+<title>Chirag &amp; Tanvi · Wedding Invitation</title>
+<meta name="description" content="With joy, the Pandya and Vyas families invite you to the wedding of Tanvi and Chirag · Saturday, 13 February 2027 · Rajkot, Gujarat.">
 
 <!-- Open Graph / Twitter (og:image placeholder: supply images/og-cover.jpg at 1200x630) -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Amit &amp; Ami · Wedding Invitation">
-<meta property="og:description" content="Join us for the wedding of Ami and Amit · Saturday, 13 February 2027 · Rajkot, Gujarat.">
+<meta property="og:title" content="Chirag &amp; Tanvi · Wedding Invitation">
+<meta property="og:description" content="Join us for the wedding of Tanvi and Chirag · Saturday, 13 February 2027 · Rajkot, Gujarat.">
 <meta property="og:image" content="images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Amit &amp; Ami · Wedding Invitation">
-<meta name="twitter:description" content="Join us for the wedding of Ami and Amit · Saturday, 13 February 2027 · Rajkot, Gujarat.">
+<meta name="twitter:title" content="Chirag &amp; Tanvi · Wedding Invitation">
+<meta name="twitter:description" content="Join us for the wedding of Tanvi and Chirag · Saturday, 13 February 2027 · Rajkot, Gujarat.">
 <meta name="twitter:image" content="images/og-cover.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,7 +247,8 @@ a{color:inherit}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 
 /* top bar (language) */
-.lang-btn{position:fixed;z-index:30;top:calc(12px + var(--sa-t));left:max(12px,calc(50% - var(--col)/2 + 12px));
+/* sits at the top of the hero and scrolls away with it, so it never covers headings */
+.lang-btn{position:absolute;z-index:30;top:calc(12px + var(--sa-t));left:max(12px,calc(50% - var(--col)/2 + 12px));
   border:1px solid rgba(176,132,51,.5);background:rgba(255,243,226,.9);color:var(--maroon);border-radius:999px;
   padding:6px 14px;font:600 14px/1.6 var(--f-body);cursor:pointer;box-shadow:0 4px 14px rgba(107,30,42,.12)}
 .lang-btn:focus-visible,.btn:focus-visible,.music:focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
@@ -532,7 +533,7 @@ footer a{color:var(--maroon-soft)}
 const CONFIG = {
   defaultLang: "gu",            // "gu" (Gujarati) or "en"
   mapsLink: "https://www.google.com/maps/search/?api=1&query=7Q76%2BQMR%2C+Field+Marshal+Rd%2C+Mota+Mava%2C+Rajkot%2C+Gujarat+360005",
-  music: "audio/music.mp3",     // optional recording; if missing, a built-in instrumental plays
+  music: "",                    // path to a real mp3 (e.g. "audio/music.mp3"); empty = no music button
   musicOnOpen: true,            // start music when the seal is tapped (false = only via the music button)
   tz: "Asia/Kolkata",
   // ISO local times for Google Calendar (DEMO)
@@ -551,13 +552,13 @@ const CONFIG = {
   order: { en: "bride-first", gu: "bride-first" },
   text: {
     en: {
-      title: "Amit & Ami · Wedding Invitation",
-      opKicker: "You are invited", tapSeal: "Tap the seal to open", cardTiny: "Wedding Invitation", sealText: "A·A",
-      groom: "Amit", bride: "Ami", ampWord: "&", monogram: "A & A",
-      groomParents: "Smt. Kalpana & Shri Rajesh Patel",            // DEMO
-      brideParents: "Smt. Nisha & Shri Mahesh Shah",                // DEMO
+      title: "Chirag & Tanvi · Wedding Invitation",
+      opKicker: "You are invited", tapSeal: "Tap the seal to open", cardTiny: "Wedding Invitation", sealText: "C·T",
+      groom: "Chirag", bride: "Tanvi", ampWord: "&", monogram: "C & T",
+      groomParents: "Smt. Sonal & Shri Jayesh Vyas",            // DEMO
+      brideParents: "Smt. Daksha & Shri Ashwin Pandya",                // DEMO
       groomRel: "son of", brideRel: "daughter of",
-      families: "The Shah & Patel Families",                        // DEMO
+      families: "The Pandya & Vyas Families",                        // DEMO
       together: "Together", heroAlt: "The couple walking hand in hand toward the mandap",
       shloka: "॥ श्री गणेशाय नमः ॥",
       inviteLine: "invite you with joy to the wedding of", and: "and",
@@ -572,16 +573,16 @@ const CONFIG = {
       celebLabel: "Celebrations", celebTitle: "Join the festivities", addCal: "Add to calendar",
       venueLabel: "The Venue", openMaps: "Open in Google Maps",
       awaitYou: "We await you",
-      footer: "Made with love for Amit & Ami", langBtn: "ગુજરાતી"
+      footer: "Made with love for Chirag & Tanvi", langBtn: "ગુજરાતી"
     },
     gu: {
-      title: "અમિત અને અમિ · લગ્ન આમંત્રણ",
-      opKicker: "આપને સાદર આમંત્રણ", tapSeal: "ખોલવા માટે મુદ્રાને સ્પર્શ કરો", cardTiny: "શુભ લગ્ન", sealText: "અ·અ",
-      groom: "અમિત", bride: "અમિ", ampWord: "અને", monogram: "અ & અ",
-      groomParents: "શ્રીમતી કલ્પના અને શ્રી રાજેશ પટેલ",           // DEMO
-      brideParents: "શ્રીમતી નિશા અને શ્રી મહેશ શાહ",               // DEMO
+      title: "ચિરાગ અને તન્વી · લગ્ન આમંત્રણ",
+      opKicker: "આપને સાદર આમંત્રણ", tapSeal: "ખોલવા માટે મુદ્રાને સ્પર્શ કરો", cardTiny: "શુભ લગ્ન", sealText: "ચિ·ત",
+      groom: "ચિરાગ", bride: "તન્વી", ampWord: "અને", monogram: "ચિ & ત",
+      groomParents: "શ્રીમતી સોનલ અને શ્રી જયેશ વ્યાસ",           // DEMO
+      brideParents: "શ્રીમતી દક્ષા અને શ્રી અશ્વિન પંડ્યા",               // DEMO
       groomRel: "સુપુત્ર:", brideRel: "સુપુત્રી:",
-      families: "શાહ પરિવાર અને પટેલ પરિવાર",                       // DEMO
+      families: "પંડ્યા પરિવાર અને વ્યાસ પરિવાર",                       // DEMO
       together: "શુભ વિવાહ", heroAlt: "હાથમાં હાથ રાખી મંડપ તરફ જતું યુગલ",
       shloka: "॥ શ્રી ગણેશાય નમઃ ॥",
       inviteLine: "આપને સહર્ષ આમંત્રણ પાઠવે છે, શુભ લગ્ન પ્રસંગે", and: "સંગ",
@@ -596,7 +597,7 @@ const CONFIG = {
       celebLabel: "ઉત્સવો", celebTitle: "પ્રસંગોમાં પધારો", addCal: "કૅલેન્ડરમાં ઉમેરો",
       venueLabel: "સ્થળ", openMaps: "Google Maps માં ખોલો",
       awaitYou: "આપની પ્રતીક્ષા રહેશે",
-      footer: "અમિત અને અમિ માટે પ્રેમથી બનાવેલ", langBtn: "English"
+      footer: "ચિરાગ અને તન્વી માટે પ્રેમથી બનાવેલ", langBtn: "English"
     }
   }
 };
@@ -676,7 +677,7 @@ const CONFIG = {
   });
 
   /* ---------- image loader: .webp → .jpg → .png → .jpeg → gradient ---------- */
-  const EXT = [".webp", ".jpg", ".png", ".jpeg"];
+  const EXT = [".jpg", ".webp", ".png", ".jpeg"];
   function tryLoad(base) {
     return new Promise(res => {
       const emb = window.__EMBED && window.__EMBED[base];
@@ -755,141 +756,35 @@ const CONFIG = {
   }
 
   /* ---------- music ----------
-     Uses audio/music.mp3 if you add one. Otherwise plays a built-in, original
-     instrumental (tanpura drone + santoor in Raag Bhupali) synthesised live,
-     so nothing has to be downloaded or licensed. Starts when the guest taps
-     the seal (a tap counts as permission to play sound); the floating button
-     mutes / unmutes. Pauses automatically when the tab is hidden. */
+     Plays a real recording only: set CONFIG.music to an mp3 path (e.g. "audio/music.mp3").
+     With no track set, nothing is requested and the music button stays hidden.
+     Starts when the guest taps the seal (the tap is the gesture browsers require);
+     the floating button mutes / unmutes; pauses while the tab is hidden. */
   let musicApi = null;
-
-  function createSynth() {
-    let ctx, master, dry, rev, waves = {}, timer = null, nextT = 0, droneT = 0, qi = 0, queue = [], on = false;
-    const SA = 146.83; // D3 as Sa
-    const R = { S: 1, R: 9 / 8, G: 5 / 4, P: 3 / 2, D: 5 / 3 };
-    const E8 = 0.34;   // length of one eighth-note in seconds (gentle tempo)
-    // Bhupali phrases. Note + ' (upper) or , (lower) + length in eighths; "-n" = rest.
-    const PHRASES = [
-      "S2 R2 G4 P2 G2 R2 S4 -4",
-      "G2 P2 D2 S'2 D2 P2 G4 -4",
-      "D,2 S2 R2 G2 R2 S2 D,2 S6 -2",
-      "S2 R2 G4 P2 G2 R2 S4 -4",
-      "P2 D2 S'2 R'2 G'4 R'2 S'2 D4 P4 -4",
-      "S'2 D2 P2 G2 R2 G2 P2 D2 P8 -4",
-      "G2 G1 R1 S2 R2 G2 P2 G4 R2 S2 -4",
-      "G2 R2 S2 D,2 S8 -8"
-    ];
-    PHRASES.forEach(p => p.split(" ").forEach(tok => {
-      if (tok[0] === "-") return queue.push({ rest: +tok.slice(1) });
-      const m = tok.match(/^([SRGPD])([',]?)(\d+)$/);
-      const oct = m[2] === "'" ? 1 : m[2] === "," ? -1 : 0;
-      queue.push({ f: SA * R[m[1]] * Math.pow(2, oct + 1), len: +m[3] }); // melody one octave above drone
-    }));
-
-    function wave(amps) {
-      const real = new Float32Array(amps.length + 1), imag = new Float32Array(amps.length + 1);
-      amps.forEach((a, i) => { imag[i + 1] = a; });
-      return ctx.createPeriodicWave(real, imag);
-    }
-    function setup() {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain(); master.gain.value = 0;
-      const comp = ctx.createDynamicsCompressor();
-      master.connect(comp); comp.connect(ctx.destination);
-      const len = Math.floor(ctx.sampleRate * 3.2), ir = ctx.createBuffer(2, len, ctx.sampleRate);
-      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8); }
-      rev = ctx.createConvolver(); rev.buffer = ir;
-      const wet = ctx.createGain(); wet.gain.value = 0.32; rev.connect(wet); wet.connect(master);
-      dry = ctx.createGain(); dry.gain.value = 0.8; dry.connect(master);
-      waves.tanpura = wave(Array.from({ length: 20 }, (_, i) => 1 / Math.pow(i + 1, 0.75) * (i % 2 ? 0.8 : 1)));
-      waves.santoor = wave([1, 0.55, 0.32, 0.22, 0.12, 0.08, 0.05, 0.03]);
-    }
-    function pluck(freq, t, dur, vol, w, lp, detune) {
-      [0, detune].forEach((dt, k) => {
-        const o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
-        o.setPeriodicWave(w); o.frequency.value = freq; o.detune.value = dt;
-        fl.type = "lowpass"; fl.frequency.setValueAtTime(lp, t); fl.frequency.exponentialRampToValueAtTime(Math.max(200, lp * 0.25), t + dur);
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * (k ? 0.6 : 1), t + 0.006);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-        o.connect(fl); fl.connect(g); g.connect(dry); g.connect(rev);
-        o.start(t); o.stop(t + dur + 0.05);
-      });
-    }
-    function schedule() {
-      const ahead = ctx.currentTime + 0.7;
-      while (droneT < ahead) { // tanpura: Pa, Sa, Sa, low Sa
-        const cyc = [SA * 0.75, SA, SA, SA / 2];
-        const i = Math.round(droneT / 1.3) % 4;
-        pluck(cyc[i], droneT, 5, 0.08, waves.tanpura, 2400, 4);
-        droneT += 1.3;
-      }
-      while (nextT < ahead) {
-        const ev = queue[qi]; qi = (qi + 1) % queue.length;
-        if (ev.rest) { nextT += ev.rest * E8; continue; }
-        const d = ev.len * E8;
-        if (ev.len >= 4) { // long notes: soft santoor tremolo
-          for (let k = 0, t = nextT; t < nextT + d - 0.05; k++, t += E8 / 2)
-            pluck(ev.f, t, 1.1, 0.22 * Math.pow(0.82, k), waves.santoor, 5200, 6);
-        } else pluck(ev.f, nextT, 1.6, 0.24, waves.santoor, 5200, 6);
-        nextT += d;
-      }
-    }
-    return {
-      get playing() { return on; },
-      play() {
-        if (!ctx) setup();
-        ctx.resume();
-        const now = ctx.currentTime;
-        if (nextT < now) { nextT = now + 0.1; droneT = now + 0.05; }
-        master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now);
-        master.gain.linearRampToValueAtTime(1.2, now + 2.5);
-        clearInterval(timer); timer = setInterval(schedule, 120); schedule();
-        on = true; return Promise.resolve();
-      },
-      pause() {
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now);
-        master.gain.linearRampToValueAtTime(0, now + 0.4);
-        clearInterval(timer); timer = null; on = false;
-        setTimeout(() => { if (!on) ctx.suspend(); }, 450);
-      }
-    };
-  }
-
-  function createFilePlayer(audio) {
-    return {
-      get playing() { return !audio.paused; },
-      play() { audio.volume = 0.6; return audio.play(); },
-      pause() { audio.pause(); }
-    };
-  }
 
   function initMusic() {
     const btn = $("#music"), audio = $("#audio");
-    if (CONFIG.music === false) return;
-    let player = createSynth(), wanted = false;
+    if (!CONFIG.music) return;
+    let ready = false, wanted = false;
     const sync = () => {
-      const p = player.playing;
+      const p = !audio.paused;
       btn.classList.toggle("on", p);
       btn.setAttribute("aria-pressed", String(p));
       btn.setAttribute("aria-label", p ? "Pause music" : "Play music");
     };
-    if (CONFIG.music) { // prefer a real recording if one is supplied
-      const src = (window.__EMBED && window.__EMBED[CONFIG.music]) || CONFIG.music;
-      audio.addEventListener("loadedmetadata", () => {
-        const wasOn = player.playing; if (wasOn) player.pause();
-        player = createFilePlayer(audio);
-        if (wasOn) player.play().then(sync, sync);
-      }, { once: true });
-      audio.preload = "metadata"; audio.src = src;
-    }
-    btn.hidden = false;
-    const start = () => { wanted = true; Promise.resolve(player.play()).then(sync, sync); };
-    const stop = () => { wanted = false; player.pause(); sync(); };
-    btn.addEventListener("click", () => (player.playing ? stop() : start()));
+    const play = () => { audio.volume = 0.6; audio.play().then(sync, sync); };
+    const start = () => { wanted = true; if (ready) play(); };
+    const stop = () => { wanted = false; audio.pause(); sync(); };
+    audio.addEventListener("loadedmetadata", () => {
+      ready = true; btn.hidden = false;
+      if (wanted) play();
+    }, { once: true });
+    audio.preload = "metadata";
+    audio.src = (window.__EMBED && window.__EMBED[CONFIG.music]) || CONFIG.music;
+    btn.addEventListener("click", () => (audio.paused ? start() : stop()));
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) { if (player.playing) { player.pause(); sync(); } }
-      else if (wanted && !player.playing) start();
+      if (document.hidden) { if (!audio.paused) { audio.pause(); sync(); } }
+      else if (wanted && audio.paused && ready) play();
     });
     musicApi = { start };
   }
