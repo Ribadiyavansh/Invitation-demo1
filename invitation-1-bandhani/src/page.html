@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F1EA">
+<title>Ruhi & Mihir · Bhuj · 12 February 2028</title>
+<meta name="description" content="Ruhi and Mihir are getting married on Saturday, 12 February 2028 in Bhuj, Kutch. Pull the thread to open the invitation.">
+<!-- share preview; once hosted, change images/og-cover.jpg to its full https:// address -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ruhi &amp; Mihir are getting married">
+<meta property="og:description" content="Saturday, 12 February 2028 in Bhuj, Kutch. Pull the thread to open the invitation.">
+<meta property="og:image" content="images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/*FONTS*/
+:root{--cotton:#F4F1EA;--ink:#35182F;--dye:#B93A10;
+  --out:cubic-bezier(.23,1,.32,1);--head:"Kumar One",serif;--body:"Hind Vadodara",sans-serif}
+:lang(en){--head:"Bricolage Grotesque",sans-serif;--body:"Bricolage Grotesque",sans-serif}
+:lang(hi){--head:"Khand","Bricolage Grotesque",sans-serif;--body:"Noto Sans Devanagari","Bricolage Grotesque",sans-serif}
+*{box-sizing:border-box}
+html{height:100%;overflow:hidden;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+html.go{overflow-y:auto;scroll-snap-type:y mandatory}
+.stop{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
+html:not(.go) .stop+.stop{display:none}
+body{margin:0;background:var(--cotton);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;opacity:0;-webkit-tap-highlight-color:transparent;transition:opacity .5s}
+.ready #stage{opacity:1}
+.go #stage{touch-action:pan-y}
+#langs{position:fixed;z-index:2;top:calc(4px + env(safe-area-inset-top));right:calc(6px + env(safe-area-inset-right));display:flex}
+#langs button{min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--ink);font:500 14px/1 "Bricolage Grotesque","Hind Vadodara","Noto Sans Devanagari",sans-serif;cursor:pointer;opacity:.72}
+#langs button[aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.say{position:fixed;z-index:1;left:0;right:0;bottom:0;padding:0 24px calc(4.5vh + env(safe-area-inset-bottom));text-align:center;pointer-events:none;transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.say p,.say h1{margin:0;text-wrap:balance}
+#greet{font-size:18px;overflow-wrap:anywhere}
+#pull{pointer-events:auto;margin-top:6px;min-height:48px;padding:6px 18px;border:0;background:none;color:var(--dye);font:400 24px/1.4 var(--head);cursor:pointer}
+:lang(en) #pull{font-weight:700}:lang(hi) #pull{font-weight:700;font-size:28px}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.panel{opacity:0;transform:translateY(14px);visibility:hidden}
+.panel.on{opacity:1;transform:none;visibility:visible}
+.panel a,.panel button{pointer-events:auto}
+.open .before{opacity:0;visibility:hidden}
+h1,h2{margin:0;font:400 clamp(26px,7.6vw,38px)/1.35 var(--head);text-wrap:balance}
+:lang(en) :is(h1,h2){font-weight:700;letter-spacing:-.02em}:lang(hi) :is(h1,h2){font-weight:700;font-size:clamp(32px,9vw,44px);line-height:1.2}
+.date{font-weight:600;font-size:19px}
+h1~.date{margin-top:8px!important}
+.act{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;padding:8px 20px;border:0;border-radius:4px;background:var(--ink);color:var(--cotton);font:600 16px/1.4 var(--body);text-decoration:none;cursor:pointer;transition:transform .16s var(--out)}
+.act.quiet{background:none;color:var(--dye);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;margin-top:2px}
+.act:active,#pull:active{transform:scale(.97)}
+/* families stand beside the gathered cloth */
+.say.fam{left:var(--col,42%);right:0;top:17vh;bottom:auto;padding:0 20px 0 0;max-width:420px;text-align:left}
+.fam h3{margin:30px 0 0;font:400 28px/1.35 var(--head)}
+:lang(en) .fam h3{font-weight:700}:lang(hi) .fam h3{font-weight:700;font-size:32px;line-height:1.2}
+.fam .of{color:var(--dye);font-weight:600;font-size:15px}
+.fam h2{font:600 15px/1.5 var(--body);letter-spacing:0}
+.fam .end{margin-top:28px}
+/* photos hang from the same line as the cloth */
+.say.gal{top:0;padding:0;transform:none}
+#rack{position:absolute;inset:0;display:flex;align-items:flex-start;gap:clamp(30px,9vw,48px);--w:min(69vw,42vh,340px);padding:0 max(24px,calc(50vw - var(--w)/2));overflow:auto hidden;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;pointer-events:auto}
+#rack::-webkit-scrollbar{display:none}
+#rack.drag{scroll-snap-type:none;cursor:grabbing}
+.hang{flex:none;width:var(--w);margin:0;scroll-snap-align:center;perspective:900px;opacity:0;translate:55vw 0;transition:translate .28s var(--out),opacity .2s}
+.gal.on .hang{opacity:1;translate:0 0;transition:translate .95s var(--out),opacity .3s;transition-delay:var(--d)}
+.hang button{display:block;position:relative;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;transform-origin:50% 0;-webkit-tap-highlight-color:transparent}
+.pic{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#ddd5cc;box-shadow:20px 24px 0 #d6cdca;-webkit-user-drag:none;user-select:none}
+.hang button::before,.hang button::after{content:"";position:absolute;z-index:1;top:-9px;width:8px;height:25px;border-radius:2px;background:linear-gradient(90deg,#b9a98f 0 45%,#8d7d67 45% 55%,#cdbfa8 55%)}
+.hang button::before{left:13%}.hang button::after{right:13%}
+.hang button:focus-visible{outline-offset:6px}
+.hang figcaption{margin-top:34px;font-size:16px;text-align:center}
+.gal .cap{position:absolute;left:0;right:0;bottom:0;padding:0 24px calc(4.5vh + env(safe-area-inset-bottom))}
+#view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:none;color:var(--ink);text-align:center;touch-action:none;overflow:hidden}
+#view[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#view::backdrop{background:var(--cotton);opacity:.97}
+#view .big{width:min(92vw,66vh,720px);cursor:zoom-out}
+#view .pic{box-shadow:none}
+#view p{margin:14px 0 0;font-size:19px;font-weight:600}
+@media (min-width:900px){#rack{padding:0 6vw;scroll-snap-type:none}}
+@media (max-height:640px){[data-step="7"] br{display:none}[data-step="7"] .act{padding:8px 11px;font-size:15px}.hang figcaption{margin-top:28px}.gal .cap{padding-bottom:1.5vh}#rack{--w:min(56vw,38vh)}body{font-size:16px}.say{padding-bottom:calc(1.5vh + env(safe-area-inset-bottom))}h1~.date{margin-top:2px!important}h1,h2{font-size:24px}.fam h3{margin-top:14px;font-size:22px}.fam .end{margin-top:14px}.act{margin-top:4px}}
+.still *{transition:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="langs" role="group" aria-label="Language">
+  <button type="button" data-lang="gu" lang="gu" aria-label="ગુજરાતી">ગુ</button><button type="button" data-lang="en" lang="en" aria-label="English">En</button><button type="button" data-lang="hi" lang="hi" aria-label="हिन्दी">हि</button>
+</div>
+<section class="say before">
+  <p id="greet"></p>
+  <button id="pull" type="button" data-k="pull"></button>
+</section>
+<main id="main">
+  <section class="say panel" data-step="0">
+    <h1 data-k="names"></h1>
+    <p data-k="line"></p>
+    <p class="date" data-k="date"></p>
+    <p data-k="place"></p>
+    <button class="act quiet" id="more" type="button" data-k="more"></button>
+  </section>
+  <section class="say panel fam" data-step="1">
+    <h2 data-k="famTitle"></h2>
+    <h3 data-k="brideName"></h3>
+    <p class="of" data-k="brideOf"></p>
+    <p data-k="brideParents"></p>
+    <h3 data-k="groomName"></h3>
+    <p class="of" data-k="groomOf"></p>
+    <p data-k="groomParents"></p>
+    <p class="end" data-k="famLine"></p>
+  </section>
+  <section class="say panel gal" data-step="2">
+    <div id="rack"></div>
+    <div class="cap"><h2 data-k="galTitle"></h2><p data-k="galHint"></p></div>
+  </section>
+  <section class="say panel" data-step="3">
+    <h2 data-k="haldi"></h2>
+    <p class="date" data-k="haldiWhen"></p>
+    <p data-k="haldiWhere"></p>
+    <p data-k="haldiNote"></p>
+    <a class="act quiet" data-cal="haldi" target="_blank" rel="noopener" data-k="cal"></a>
+  </section>
+  <section class="say panel" data-step="4">
+    <h2 data-k="garba"></h2>
+    <p class="date" data-k="garbaWhen"></p>
+    <p data-k="garbaWhere"></p>
+    <p data-k="garbaNote"></p>
+    <a class="act quiet" data-cal="garba" target="_blank" rel="noopener" data-k="cal"></a>
+  </section>
+  <section class="say panel" data-step="5">
+    <h2 data-k="wedding"></h2>
+    <p class="date" data-k="weddingWhen"></p>
+    <p data-k="weddingWhere"></p>
+    <p data-k="weddingNote"></p>
+    <a class="act quiet" data-cal="wedding" target="_blank" rel="noopener" data-k="cal"></a>
+  </section>
+  <section class="say panel" data-step="6">
+    <h2 data-k="venTitle"></h2>
+    <p data-k="venAddr"></p>
+    <a class="act" id="map" target="_blank" rel="noopener" data-k="map"></a>
+  </section>
+  <section class="say panel" data-step="7">
+    <h2 data-k="endTitle"></h2>
+    <p data-k="endLine"></p>
+    <a class="act" id="reply" target="_blank" rel="noopener" data-k="reply"></a><br>
+    <button class="act quiet" id="fold" type="button"></button>
+  </section>
+</main>
+<dialog id="view"><div class="big"></div><p></p><button type="button" class="act quiet" data-k="close"></button></dialog>
+<div aria-hidden="true"><div class="stop"></div><div class="stop"></div><div class="stop"></div><div class="stop"></div><div class="stop"></div><div class="stop"></div><div class="stop"></div><div class="stop"></div></div>
+<!--SCRIPT-->
+</body>
+</html>
