@@ -39,10 +39,10 @@ body{margin:0;background:var(--cotton);color:var(--ink);font:400 17px/1.55 var(-
 #pull{pointer-events:auto;margin-top:6px;min-height:48px;padding:6px 18px;border:0;background:none;color:var(--dye);font:400 24px/1.4 var(--head);cursor:pointer}
 :lang(en) #pull{font-weight:700}:lang(hi) #pull{font-weight:700;font-size:28px}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
-.panel{opacity:0;transform:translateY(14px);visibility:hidden}
-.panel.on{opacity:1;transform:none;visibility:visible}
+.panel{opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .26s,transform .26s var(--out),visibility 0s .26s}   /* leaves quickly */
+.panel.on{opacity:1;transform:none;visibility:visible;transition:opacity .45s,transform .7s var(--out)}
 .panel a,.panel button{pointer-events:auto}
-.open .before{opacity:0;visibility:hidden}
+.open .before{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 h1,h2{margin:0;font:400 clamp(26px,7.6vw,38px)/1.35 var(--head);text-wrap:balance}
 :lang(en) :is(h1,h2){font-weight:700;letter-spacing:-.02em}:lang(hi) :is(h1,h2){font-weight:700;font-size:clamp(32px,9vw,44px);line-height:1.2}
 .date{font-weight:600;font-size:19px}
@@ -73,14 +73,17 @@ h1~.date{margin-top:8px!important}
 .gal .cap{position:absolute;left:0;right:0;bottom:0;padding:0 24px calc(4.5vh + env(safe-area-inset-bottom))}
 #view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:none;color:var(--ink);text-align:center;touch-action:none;overflow:hidden}
 #view[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
-#view::backdrop{background:var(--cotton);opacity:.97}
+#view::backdrop{background:var(--cotton);opacity:0;transition:opacity .26s}
+#view.in::backdrop{opacity:.97}
+#view>:not(.big){opacity:0;transition:opacity .2s}#view.in>:not(.big){opacity:1}
 #view .big{width:min(92vw,66vh,720px);cursor:zoom-out}
 #view .pic{box-shadow:none}
 #view p{margin:14px 0 0;font-size:19px;font-weight:600}
 @media (min-width:900px){#rack{padding:0 6vw;scroll-snap-type:none}}
 @media (max-height:640px){[data-step="7"] br{display:none}[data-step="7"] .act{padding:8px 11px;font-size:15px}.hang figcaption{margin-top:28px}.gal .cap{padding-bottom:1.5vh}#rack{--w:min(56vw,38vh)}body{font-size:16px}.say{padding-bottom:calc(1.5vh + env(safe-area-inset-bottom))}h1~.date{margin-top:2px!important}h1,h2{font-size:24px}.fam h3{margin-top:14px;font-size:22px}.fam .end{margin-top:14px}.act{margin-top:4px}}
 .still *{transition:none!important}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,::backdrop{transition:none!important}}
+#fold[hidden]{display:none}
 </style>
 </head>
 <body>

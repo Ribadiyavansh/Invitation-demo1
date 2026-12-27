@@ -15,6 +15,9 @@ export const CONFIG = {
     { art: "swing", dye: "#DE930F" },
     { art: "rings", dye: "#BE2A1B" }
   ],
+  // three photos printed on the last cloth: two on top, one wide below. photo = its number in photos/,
+  // x and y (0 to 1) choose which part shows. Leave the list empty for a plain cloth.
+  clothPhotos: [{ photo: 1, y: .85 }, { photo: 3, y: .75 }, { photo: 4, y: .72 }],
   // start / end in India time, used by "Add to calendar"
   events: {
     haldi: { start: "20280211T093000", end: "20280211T120000" },

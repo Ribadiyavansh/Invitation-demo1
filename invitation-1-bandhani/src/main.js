@@ -1,6 +1,6 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Mesh, InstancedMesh, PlaneGeometry, LatheGeometry, BufferGeometry,
-  BufferAttribute, InstancedBufferAttribute, ShaderMaterial, DataTexture, DataUtils, RGBAFormat, HalfFloatType,
+  BufferAttribute, InstancedBufferAttribute, ShaderMaterial, DataTexture, CanvasTexture, DataUtils, RGBAFormat, HalfFloatType,
   LinearFilter, LinearMipmapLinearFilter, RGFormat, NotEqualStencilFunc, ReplaceStencilOp, DoubleSide, Vector2, Vector3, Raycaster, Plane, Matrix4
 } from "three";
 import { CONFIG } from "./config.js";
@@ -21,6 +21,18 @@ const STEPS = [
   { art: "venue", dye: "#E4511F" },
   { art: "field", dye: "#E4511F" }
 ];
+// photos printed on the last cloth (x, y, width, height in cloth units); without them it stays plain
+const PRINTS = [[.3, .42, .65, .76], [1.05, .42, .65, .76], [.3, 1.28, 1.4, .96]];
+const printed = (CONFIG.clothPhotos || []).length === 3 && CONFIG.clothPhotos.every(c => PHOTOS[c.photo - 1]);
+if (printed) STEPS[STEPS.length - 1].art = "photos";
+let printPics = [];
+const loadPrints = () => Promise.all(CONFIG.clothPhotos.map(c => { const i = new Image(); i.src = PHOTOS[c.photo - 1]; return i.decode().then(() => i); })).then(l => { printPics = l; });
+function drawPrints(g, s) {                         // g is scaled so that s pixels = one cloth unit
+  printPics.forEach((im, n) => {
+    const [x, y, w, h] = PRINTS[n], c = CONFIG.clothPhotos[n], k = Math.max(w / im.width, h / im.height), sw = w / k, sh = h / k;
+    g.drawImage(im, (im.width - sw) * (c.x ?? .5), (im.height - sh) * (c.y ?? .5), sw, sh, x * s, y * s, w * s, h * s);
+  });
+}
 const LAST = STEPS.length - 1, GAL = STEPS.findIndex(s => s.away);
 const GUEST = (q.get("g") || "").replace(/-/g, " ").trim().slice(0, 40);
 
@@ -152,11 +164,22 @@ function layoutDots(art = "names") {
   };
   edge(.075, .05, .015); edge(.13, .05, .015);
 
+  // one row of ties round every printed photo; neighbours share a row
+  if (art === "photos") {
+    const seen = [], m = .05, put = (x, y) => { if (!seen.some(q => Math.hypot(q[0] - x, q[1] - y) < .03)) { seen.push([x, y]); add(x, y, .0125); } };
+    for (const [x, y, w, h] of PRINTS) {
+      const a = w + 2 * m, b = h + 2 * m, nx = Math.round(a / .05), ny = Math.round(b / .05);
+      for (let i = 0; i <= nx; i++) { put(x - m + a * i / nx, y - m); put(x - m + a * i / nx, y + h + m); }
+      for (let j = 1; j < ny; j++) { put(x - m, y - m + b * j / ny); put(x + w + m, y - m + b * j / ny); }
+    }
+  }
+
   // field: groups of four, kept clear of the letters
   for (let j = 0; j < 15; j++) for (let i = 0; i < 11; i++) {
     const x = .25 + i * .15 + (j % 2 ? .075 : 0), y = .25 + j * .1545;
     if (x > W - .23) continue;
     if (art === "names" && Math.abs(x - W / 2) < .7 && ((y > .42 && y < 1.12) || (y > 1.55 && y < 2.14))) continue;   // no strays between letters
+    if (art === "photos" && y > .33 && y < 2.33) continue;                                    // the photos hang here
     if (art === "garba" && Math.hypot(x - W / 2, y - H / 2) < .84) continue;                 // room for the ring to turn
     let near = false;
     for (let a = -5; a <= 5 && !near; a++) for (let b = -3; b <= 3; b++) if (ink(x + a * .035, y + b * .035) > 0) { near = true; break; }
@@ -175,6 +198,7 @@ function drawFlat() {
   const s = Math.min(c.width / (W * 1.12), c.height * .56 / H), sx = st.aside ? .3 : 1, ox = st.aside ? 16 * dpr : (c.width - W * s) / 2, oy = c.height * .08;
   document.documentElement.style.setProperty("--col", ox / dpr + W * s * sx / dpr + 20 + "px");
   g.fillStyle = st.dye; g.fillRect(ox, oy, W * s * sx, H * s);
+  if (st.art === "photos") { g.save(); g.translate(ox, oy); drawPrints(g, s); g.restore(); }
   g.fillStyle = "#F9F4EA";
   for (const d of layoutDots(st.art)) { g.beginPath(); g.ellipse(ox + d.x * s * sx, oy + d.y * s, d.r * s * sx, d.r * s, 0, 0, 7); g.fill(); }
 }
@@ -387,7 +411,8 @@ function start3D() {
   }
   const hex = h => new Vector3(...[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255));
 
-  const uni = { uPos: { value: posTex }, uDots: { value: null }, uDots2: { value: null }, uWave: { value: -1 }, uWet: { value: 0 }, uSpin: { value: 0 }, uEye: { value: new Vector3() }, uDye: { value: hex(STEPS[0].dye) }, uDye2: { value: hex(STEPS[0].dye) } };
+  const pic = new CanvasTexture(document.createElement("canvas")); pic.flipY = false; pic.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const uni = { uPic: { value: pic }, uPicA: { value: 0 }, uPicB: { value: 0 }, uPos: { value: posTex }, uDots: { value: null }, uDots2: { value: null }, uWave: { value: -1 }, uWet: { value: 0 }, uSpin: { value: 0 }, uEye: { value: new Vector3() }, uDye: { value: hex(STEPS[0].dye) }, uDye2: { value: hex(STEPS[0].dye) } };
 
   /* ----- cloth mesh ----- */
   const NORMALS = /* glsl */`
@@ -402,14 +427,15 @@ function start3D() {
       void main(){ vec2 uv0 = vec2(uv.x, 1. - uv.y); vec4 c = cloth(uv0); ${NORMALS}
         vUv = uv0; vP = c.xyz; vS = c.w; vT = du; vB = dv; gl_Position = projectionMatrix * viewMatrix * vec4(c.xyz, 1.); }`,
     fragmentShader: COMMON + SHADE + /* glsl */`
-      uniform sampler2D uDots, uDots2; uniform float uWave, uWet, uSpin; uniform vec3 uEye, uDye, uDye2; varying vec2 vUv; varying vec3 vP, vT, vB; varying float vS;
-      float sel;
-      vec2 dots(vec2 uv){ vec2 a = texture2D(uDots, uv).rg;
+      uniform sampler2D uDots, uDots2, uPic; uniform float uPicA, uPicB, uWave, uWet, uSpin; uniform vec3 uEye, uDye, uDye2; varying vec2 vUv; varying vec3 vP, vT, vB; varying float vS;
+      float sel, back;
+      vec2 dots(vec2 uv){ vec2 a = mix(texture2D(uDots, uv).rg, texture2D(uDots2, uv).rg, back * uPicA);   // the photos are printed on the front only
         if (uSpin != 0.) { vec2 q = (uv - .5) * vec2(${W}., ${H}); float c = cos(uSpin), s = sin(uSpin); vec2 b = texture2D(uDots, vec2(c*q.x - s*q.y, s*q.x + c*q.y) / vec2(${W}., ${H}) + .5).rg; a = mix(b, a, step(.8, length(q))); }
         return sel > 0. ? mix(a, texture2D(uDots2, uv).rg, sel) : a; }
       void main(){
         float reach = length((vUv - vec2(.5,.5)) * vec2(${W}., ${H})) + noise(vUv*9.)*.12;
         sel = uWave < 0. ? 0. : smoothstep(-.03, .03, uWave - reach);
+        back = dot(cross(vT, vB), uEye - vP) < 0. && uWave < 0. ? 1. : 0.;
         float o = opened(vS); vec2 d = dots(vUv);
         vec2 e = vec2(1.6/${TW}., 1.6/${TH}.);
         float gx = dots(vUv + vec2(e.x,0.)).g - dots(vUv - vec2(e.x,0.)).g;
@@ -420,6 +446,14 @@ function start3D() {
         float amt = mix(3.6, .85, o);
         N = normalize(N - T*(gx*amt + crease*mix(.75,.10,o)) - B*(gy*amt + crease2*mix(.75,.10,o)));
         vec3 dye = lin(mix(uDye, uDye2, sel)) * (1. - .42*uWet*smoothstep(-.1, 1., vUv.y)), col = silk(N, T, V, vUv, dye);
+        float on = mix(uPicA, uPicB, sel) * (1. - back);
+        if (on > 0.) {                                         // a photo printed into the silk: same folds, neutral light
+          vec2 q = vUv * vec2(${W}., ${H}); float in_ = 0.;
+          ${PRINTS.map(([x, y, w, h]) => `{ vec2 a = min(q - vec2(${x.toFixed(3)}, ${y.toFixed(3)}), vec2(${(x + w).toFixed(3)}, ${(y + h).toFixed(3)}) - q); in_ = max(in_, smoothstep(0., .008, min(a.x, a.y))); }`).join("\n          ")}
+          vec3 ph = lin(texture2D(uPic, vUv).rgb); float nl = clamp(dot(N, L)*.62 + .38, 0., 1.);
+          ph = ph * (.50 + .62*nl) * (.96 + .08*noise(vUv*vec2(60.,520.))) + .035 * pow(max(0., dot(N, normalize(L + V))), 18.);
+          col = mix(col, ph, in_ * on);
+        }
         col += .10 * uWet * pow(max(0., dot(N, normalize(L + V))), 40.);
         col *= mix(1. - .28*d.g, 1., o);
         float w = max(fwidth(d.r), .02), m = smoothstep(.30 - w, .30 + w, d.r) * o, pin = smoothstep(.80, .97, d.r);
@@ -604,7 +638,7 @@ function start3D() {
   let spin = 0, ringT = 0, cue = false, change = null, shown = STEPS[0];             // change = the bath or wave now under way
   const level = k => { const lo = cam.position.y - vh / 2 - .3; return lo + (.42 - lo) * k; };
   const ease = x => x * x * (3 - 2 * x);
-  function setCloth(st) { uni.uDots.value = sheet(st.art); uni.uDye.value.copy(hex(st.dye)); uni.uWave.value = -1; shown = st; }
+  function setCloth(st) { uni.uDots.value = sheet(st.art); uni.uDye.value.copy(hex(st.dye)); uni.uPicA.value = st.art === "photos" ? 1 : 0; if (st.art === "photos") uni.uDots2.value = sheet("field"); uni.uWave.value = -1; shown = st; }
   function goTo(st) {                              // returns how long until the words may appear, in ms
     want.aside = st.aside ? 1 : 0; want.away = st.away ? 1 : 0; if (step !== LAST) foldTo = 0;
     if (INSTANT) { const moved = aside !== want.aside || away !== want.away; setCloth(st); aside = want.aside; away = want.away; if (foldT) { foldT = 0; p.set(hang); pp.set(p); } settle(moved ? 150 : 1); return 0; }
@@ -614,7 +648,7 @@ function start3D() {
   }
   function startChange(st) {
     if (st.dip) { change = { kind: "bath", t: 0, swapped: false }; bath.material.uniforms.uInk.value.copy(hex(st.dye)); bath.visible = true; }
-    else { change = { kind: "wave", t: 0, st }; uni.uDots2.value = sheet(st.art); uni.uDye2.value.copy(hex(st.dye)); }
+    else { change = { kind: "wave", t: 0, st }; uni.uDots2.value = sheet(st.art); uni.uPicB.value = st.art === "photos" ? 1 : 0; uni.uDye2.value.copy(hex(st.dye)); }
   }
   function direct(dt) {
     uni.uWet.value = Math.max(0, uni.uWet.value - dt * .32);
@@ -681,6 +715,9 @@ function start3D() {
     if (++frames > 30 && ms < 200) { slow = slow * .95 + ms * .05; if (slow > 26 && dpr > 1) { dpr = Math.max(1, dpr - .5); renderer.setPixelRatio(dpr); fit(); slow = 0; frames = 0; } }
   }
 
+  function printPhotos() {
+    const c = pic.image; c.width = TW; c.height = TH; drawPrints(c.getContext("2d"), TW / W); pic.dispose(); pic.needsUpdate = true; renderer.initTexture(pic); draw();
+  }
   canvas.addEventListener("webglcontextlost", e => e.preventDefault());
   fit(); setCloth(STEPS[0]); const count = knots.count;
   settle(reduce ? 240 : 90);
@@ -688,10 +725,10 @@ function start3D() {
   if (q.has("debug")) window.__b = { settle, release, pull, draw, p, r, count, tick, sheets, toggleFold, fold: () => foldT, info: () => renderer.info.render, still: () => { draw(); } };
   return {
     lineAt: px => { const x = (px / innerWidth - .5) * vh * cam.aspect; return (cam.position.y + vh / 2 - lineY(x)) / vh * innerHeight; },   // where the line is on screen
-    goTo, toggleFold, folded: () => foldTo === 1,
+    goTo, toggleFold, printPhotos, folded: () => foldTo === 1,
     retie() { print("names"); draw(); },
     warm() { // make the other pictures while the guest reads, one at a time
-      const todo = ["haldi", "garba", "wedding", "venue", "field"];
+      const todo = ["haldi", "garba", "wedding", "venue", "field", STEPS[LAST].art];
       const next = () => { const a = todo.shift(); if (!a) return; renderer.initTexture(sheet(a)); setTimeout(next, 120); }; setTimeout(next, 400);
     }
   };
@@ -768,16 +805,16 @@ function enlarge(i) {
   const src = hangs[i].pic; let big;
   if (src.tagName === "CANVAS") { big = src.cloneNode(); big.getContext("2d").drawImage(src, 0, 0); } else { big = src.cloneNode(); big.alt = CONFIG.text[lang].captions[i] || ""; }
   view.querySelector(".big").replaceChildren(big); view.querySelector("p").textContent = CONFIG.text[lang].captions[i] || "";
-  view.setAttribute("aria-label", CONFIG.text[lang].captions[i] || ""); from = src; view.showModal(); src.style.visibility = "hidden";
+  view.setAttribute("aria-label", CONFIG.text[lang].captions[i] || ""); from = src; view.showModal(); view.offsetWidth; view.classList.add("in"); src.style.visibility = "hidden";
   if (!INSTANT) big.animate([{ transform: flight() }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.32,.72,0,1)" });
 }
 let closing = false;
 function putBack() {
   if (!view.open || closing) return; const done = () => view.close();
-  if (INSTANT) return done(); closing = true;
+  if (INSTANT) return done(); closing = true; view.classList.remove("in");
   view.querySelector(".pic").animate([{ transform: "none" }, { transform: flight() }], { duration: 260, easing: "cubic-bezier(.23,1,.32,1)", fill: "forwards" }).finished.then(done, done);
 }
-view.addEventListener("close", () => { closing = false; from.style.visibility = ""; from.closest("button").focus({ preventScroll: true }); });   // however it was closed
+view.addEventListener("close", () => { closing = false; view.classList.remove("in"); from.style.visibility = ""; from.closest("button").focus({ preventScroll: true }); });   // however it was closed
 view.addEventListener("cancel", e => { e.preventDefault(); putBack(); });
 view.addEventListener("click", putBack);
 view.addEventListener("wheel", e => e.preventDefault(), { passive: false });
@@ -796,5 +833,6 @@ loadFont().then(() => {
     const c = $("#stage"), n = c.cloneNode(); c.replaceWith(n);   // a canvas can't switch from WebGL to 2D
     drawFlat(); addEventListener("resize", drawFlat); document.body.classList.add("open"); $("#fold").hidden = true; opened3D();
   }
+  if (printed) loadPrints().then(() => { scene3d ? scene3d.printPhotos() : drawFlat(); }).catch(() => {});
   document.body.classList.add("ready");
 });
